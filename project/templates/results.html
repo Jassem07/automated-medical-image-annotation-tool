@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis History - Medical Image Classifier{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="fas fa-history me-3"></i>
+                Analysis History
+            </h1>
+            <p class="lead text-muted">View all your previous medical image analysis results</p>
+        </div>
+    </div>
+
+    {% if error %}
+    <!-- Error Message -->
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-danger" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Error:</strong> {{ error }}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if results %}
+    <!-- Results Summary -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h4>Total Analyses: <span class="badge bg-primary">{{ results|length }}</span></h4>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <button class="btn btn-outline-primary" onclick="exportAllResults()">
+                <i class="fas fa-download me-2"></i>
+                Export All Results
+            </button>
+        </div>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="row">
+        {% for result in results %}
+        <div class="col-lg-6 col-xl-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 result-card">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="fas fa-clock me-1"></i>
+                            {{ result.timestamp[:19].replace('T', ' ') }}
+                        </small>
+                        <span class="badge bg-secondary">{{ result.id[:8] }}</span>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Image Preview -->
+                    <div class="image-preview mb-3">
+                        {% if result.image_path %}
+                        <img src="{{ url_for('static', filename='uploads/' + result.image_path.split('/')[-1]) }}" 
+                             class="img-fluid rounded" 
+                             alt="Medical Image"
+                             style="max-height: 150px; width: 100%; object-fit: cover;"
+                             onerror="this.src='{{ url_for('static', filename='images/no-image.png') }}'">
+                        {% else %}
+                        <div class="no-image-placeholder">
+                            <i class="fas fa-image text-muted"></i>
+                            <p class="text-muted small mb-0">Image not available</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Prediction Results -->
+                    <div class="prediction-summary">
+                        <h6 class="card-title mb-2">
+                            <i class="fas fa-stethoscope me-2 text-primary"></i>
+                            {{ result.prediction.predicted_class }}
+                        </h6>
+                        
+                        <div class="confidence-display mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">Confidence</small>
+                                <small class="fw-bold">{{ "%.1f"|format(result.prediction.confidence_percentage) }}%</small>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar 
+                                    {% if result.prediction.confidence_percentage >= 80 %}bg-success
+                                    {% elif result.prediction.confidence_percentage >= 60 %}bg-warning
+                                    {% else %}bg-danger{% endif %}" 
+                                     role="progressbar" 
+                                     style="width: {{ result.prediction.confidence_percentage }}%">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Class Probabilities (Top 2) -->
+                        <div class="class-probabilities">
+                            {% for class_name, probability in result.prediction.class_probabilities.items() %}
+                            {% if loop.index <= 2 %}
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-muted">{{ class_name }}</span>
+                                <span>{{ "%.1f"|format(probability * 100) }}%</span>
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-transparent border-0">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary btn-sm" 
+                                onclick="viewDetails('{{ result.id }}')">
+                            <i class="fas fa-eye me-2"></i>
+                            View Details
+                        </button>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-secondary btn-sm" 
+                                    onclick="downloadResult('{{ result.id }}')">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" 
+                                    onclick="deleteResult('{{ result.id }}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination (if needed) -->
+    {% if results|length > 12 %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <nav aria-label="Results pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- No Results -->
+    <div class="row">
+        <div class="col-12">
+            <div class="text-center py-5">
+                <div class="empty-state">
+                    <i class="fas fa-chart-line text-muted mb-4" style="font-size: 4rem;"></i>
+                    <h3 class="text-muted mb-3">No Analysis Results Yet</h3>
+                    <p class="text-muted mb-4">
+                        You haven't analyzed any medical images yet. 
+                        Upload your first image to get started!
+                    </p>
+                    <a href="{{ url_for('upload_page') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload me-2"></i>
+                        Upload First Image
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Result Details Modal -->
+<div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="resultModalLabel">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Analysis Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="downloadCurrentResult()">
+                    <i class="fas fa-download me-2"></i>
+                    Download
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let currentResultData = null;
+
+// View result details in modal
+function viewDetails(resultId) {
+    // Find the result data
+    const results = {{ results|tojson if results else '[]' }};
+    const result = results.find(r => r.id === resultId);
+    
+    if (!result) {
+        alert('Result not found');
+        return;
+    }
+    
+    currentResultData = result;
+    
+    // Build modal content
+    const modalBody = document.getElementById('modalBody');
+    modalBody.innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-muted mb-2">Image</h6>
+                <img src="${result.image_path ? '/static/uploads/' + result.image_path.split('/').pop() : '/static/images/no-image.png'}" 
+                     class="img-fluid rounded mb-3" 
+                     alt="Medical Image"
+                     style="max-height: 300px; width: 100%; object-fit: contain;">
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-muted mb-2">Prediction Results</h6>
+                <div class="mb-3">
+                    <h5 class="text-primary">${result.prediction.predicted_class}</h5>
+                    <div class="progress mb-2" style="height: 8px;">
+                        <div class="progress-bar ${result.prediction.confidence_percentage >= 80 ? 'bg-success' : result.prediction.confidence_percentage >= 60 ? 'bg-warning' : 'bg-danger'}" 
+                             style="width: ${result.prediction.confidence_percentage}%"></div>
+                    </div>
+                    <small class="text-muted">Confidence: ${result.prediction.confidence_percentage.toFixed(1)}%</small>
+                </div>
+                
+                <h6 class="text-muted mb-2">All Probabilities</h6>
+                <div class="class-probabilities">
+                    ${Object.entries(result.prediction.class_probabilities).map(([className, prob]) => `
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>${className}</span>
+                            <span>${(prob * 100).toFixed(1)}%</span>
+                        </div>
+                        <div class="progress mb-2" style="height: 4px;">
+                            <div class="progress-bar bg-info" style="width: ${prob * 100}%"></div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-3">
+            <div class="col-12">
+                <h6 class="text-muted mb-2">Analysis Information</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <tr>
+                            <td><strong>Result ID:</strong></td>
+                            <td>${result.id}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Timestamp:</strong></td>
+                            <td>${new Date(result.timestamp).toLocaleString()}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Image Path:</strong></td>
+                            <td>${result.image_path || 'N/A'}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('resultModal'));
+    modal.show();
+}
+
+// Download single result
+function downloadResult(resultId) {
+    const results = {{ results|tojson if results else '[]' }};
+    const result = results.find(r => r.id === resultId);
+    
+    if (!result) {
+        alert('Result not found');
+        return;
+    }
+    
+    const dataStr = JSON.stringify(result, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `medical_analysis_${resultId.substring(0, 8)}.json`;
+    link.click();
+}
+
+// Download current result from modal
+function downloadCurrentResult() {
+    if (currentResultData) {
+        const dataStr = JSON.stringify(currentResultData, null, 2);
+        const dataBlob = new Blob([dataStr], {type: 'application/json'});
+        
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `medical_analysis_${currentResultData.id.substring(0, 8)}.json`;
+        link.click();
+    }
+}
+
+// Export all results
+function exportAllResults() {
+    const results = {{ results|tojson if results else '[]' }};
+    
+    if (results.length === 0) {
+        alert('No results to export');
+        return;
+    }
+    
+    const exportData = {
+        export_timestamp: new Date().toISOString(),
+        total_results: results.length,
+        results: results
+    };
+    
+    const dataStr = JSON.stringify(exportData, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `medical_analysis_export_${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+}
+
+// Delete result (placeholder - would need backend implementation)
+function deleteResult(resultId) {
+    if (confirm('Are you sure you want to delete this analysis result?')) {
+        // This would need to be implemented with a backend API call
+        alert('Delete functionality would be implemented with backend API');
+    }
+}
+
+// Add animation to result cards
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.result-card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 100);
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}

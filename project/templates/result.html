@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - Medical Image Classifier{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Results Header -->
+        <div class="col-12 text-center mb-5">
+            <h1 class="display-5 fw-bold text-success">
+                <i class="fas fa-check-circle me-3"></i>
+                Analysis Complete
+            </h1>
+            <p class="lead text-muted">AI-powered medical image analysis results</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Image Display -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-image me-2"></i>Analyzed Image</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="image-container">
+                        <img src="{{ url_for('static', filename=image_path) }}" 
+                             class="img-fluid w-100" 
+                             alt="Medical Image"
+                             style="max-height: 500px; object-fit: contain;">
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Image processed and analyzed by AI model
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Diagnostic Results</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Primary Prediction -->
+                    <div class="result-section mb-4">
+                        <h6 class="text-muted mb-2">Primary Diagnosis</h6>
+                        <div class="prediction-result">
+                            <h3 class="text-primary mb-2">
+                                <i class="fas fa-stethoscope me-2"></i>
+                                {{ prediction.predicted_class }}
+                            </h3>
+                            <div class="confidence-bar mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="small">Confidence Level</span>
+                                    <span class="small fw-bold">{{ "%.1f"|format(prediction.confidence_percentage) }}%</span>
+                                </div>
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar 
+                                        {% if prediction.confidence_percentage >= 80 %}bg-success
+                                        {% elif prediction.confidence_percentage >= 60 %}bg-warning
+                                        {% else %}bg-danger{% endif %}" 
+                                         role="progressbar" 
+                                         style="width: {{ prediction.confidence_percentage }}%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Interpretation -->
+                    <div class="result-section mb-4">
+                        <h6 class="text-muted mb-2">Confidence Interpretation</h6>
+                        <div class="alert 
+                            {% if prediction.confidence_percentage >= 80 %}alert-success
+                            {% elif prediction.confidence_percentage >= 60 %}alert-warning
+                            {% else %}alert-danger{% endif %}" role="alert">
+                            <i class="fas 
+                                {% if prediction.confidence_percentage >= 80 %}fa-check-circle
+                                {% elif prediction.confidence_percentage >= 60 %}fa-exclamation-triangle
+                                {% else %}fa-times-circle{% endif %} me-2"></i>
+                            {% if prediction.confidence_percentage >= 80 %}
+                                <strong>High Confidence:</strong> The model is very confident in this prediction.
+                            {% elif prediction.confidence_percentage >= 60 %}
+                                <strong>Moderate Confidence:</strong> The model shows reasonable confidence. Consider additional analysis.
+                            {% else %}
+                                <strong>Low Confidence:</strong> The model is uncertain. Further examination recommended.
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- All Class Probabilities -->
+                    <div class="result-section mb-4">
+                        <h6 class="text-muted mb-3">Detailed Probabilities</h6>
+                        {% for class_name, probability in prediction.class_probabilities.items() %}
+                        <div class="class-probability mb-2">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium">{{ class_name }}</span>
+                                <span class="text-muted">{{ "%.1f"|format(probability * 100) }}%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-info" 
+                                     role="progressbar" 
+                                     style="width: {{ probability * 100 }}%">
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('upload_page') }}" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>
+                            Analyze Another Image
+                        </a>
+                        <button class="btn btn-outline-secondary" onclick="downloadResults()">
+                            <i class="fas fa-download me-2"></i>
+                            Download Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h6 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Important Medical Disclaimer
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p class="mb-2"><strong>This is an AI-generated analysis for educational purposes only.</strong></p>
+                            <ul class="mb-0 small">
+                                <li>Results should not be used for actual medical diagnosis</li>
+                                <li>Always consult qualified healthcare professionals</li>
+                                <li>AI models can make errors and should not replace medical expertise</li>
+                                <li>This tool is designed for learning and research purposes</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="mt-2">
+                                <small class="text-muted">
+                                    Result ID: {{ result_id }}<br>
+                                    Generated: {{ moment().format('YYYY-MM-DD HH:mm:ss') }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Details (Collapsible) -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">
+                        <button class="btn btn-link text-decoration-none p-0" 
+                                type="button" 
+                                data-bs-toggle="collapse" 
+                                data-bs-target="#technicalDetails">
+                            <i class="fas fa-cog me-2"></i>
+                            Technical Details
+                            <i class="fas fa-chevron-down ms-2"></i>
+                        </button>
+                    </h6>
+                </div>
+                <div id="technicalDetails" class="collapse">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Model Information</h6>
+                                <ul class="list-unstyled small">
+                                    <li><strong>Architecture:</strong> Convolutional Neural Network (CNN)</li>
+                                    <li><strong>Input Size:</strong> 224x224x3</li>
+                                    <li><strong>Classes:</strong> {{ prediction.all_classes|length }}</li>
+                                    <li><strong>Framework:</strong> TensorFlow/Keras</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Processing Details</h6>
+                                <ul class="list-unstyled small">
+                                    <li><strong>Preprocessing:</strong> Resize, Normalize</li>
+                                    <li><strong>Prediction Time:</strong> < 1 second</li>
+                                    <li><strong>Model Version:</strong> 1.0.0</li>
+                                    <li><strong>Training Data:</strong> Medical Image Dataset</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Download results functionality
+function downloadResults() {
+    const resultData = {
+        image_path: "{{ image_path }}",
+        prediction: {{ prediction|tojson }},
+        result_id: "{{ result_id }}",
+        timestamp: new Date().toISOString(),
+        disclaimer: "This is an AI-generated analysis for educational purposes only. Not for clinical use."
+    };
+    
+    const dataStr = JSON.stringify(resultData, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(dataBlob);
+    link.download = `medical_analysis_{{ result_id }}.json`;
+    link.click();
+}
+
+// Add animation to results on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate confidence bar
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) {
+        const width = progressBar.style.width;
+        progressBar.style.width = '0%';
+        setTimeout(() => {
+            progressBar.style.transition = 'width 1s ease-in-out';
+            progressBar.style.width = width;
+        }, 500);
+    }
+    
+    // Animate class probabilities
+    const classBars = document.querySelectorAll('.class-probability .progress-bar');
+    classBars.forEach((bar, index) => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.transition = 'width 0.8s ease-in-out';
+            bar.style.width = width;
+        }, 700 + (index * 100));
+    });
+});
+
+// Add moment.js functionality for timestamp
+function moment() {
+    return {
+        format: function(format) {
+            const now = new Date();
+            if (format === 'YYYY-MM-DD HH:mm:ss') {
+                return now.getFullYear() + '-' + 
+                       String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                       String(now.getDate()).padStart(2, '0') + ' ' + 
+                       String(now.getHours()).padStart(2, '0') + ':' + 
+                       String(now.getMinutes()).padStart(2, '0') + ':' + 
+                       String(now.getSeconds()).padStart(2, '0');
+            }
+            return now.toISOString();
+        }
+    };
+}
+</script>
+{% endblock %}

@@ -1,0 +1,438 @@
+{% extends "base.html" %}
+
+{% block title %}About - Medical Image Classifier{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold text-primary mb-4">
+                <i class="fas fa-info-circle me-3"></i>
+                About Medical AI Classifier
+            </h1>
+            <p class="lead text-muted">
+                Advanced deep learning system for automated medical image analysis
+            </p>
+        </div>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h3 class="text-primary mb-4">Project Overview</h3>
+                    <p class="mb-4">
+                        This Medical Image Classification Tool is an AI-powered system designed to analyze 
+                        medical images such as X-rays, MRI scans, and CT scans. Using state-of-the-art 
+                        Convolutional Neural Networks (CNN), the system can automatically detect and classify 
+                        various medical conditions with high accuracy.
+                    </p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-secondary mb-3">Key Capabilities</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Automated image analysis</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Disease classification</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Confidence scoring</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Real-time processing</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-secondary mb-3">Supported Formats</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-file-image text-info me-2"></i>JPEG, PNG, BMP</li>
+                                <li class="mb-2"><i class="fas fa-file-image text-info me-2"></i>TIFF medical images</li>
+                                <li class="mb-2"><i class="fas fa-file-image text-info me-2"></i>DICOM (future support)</li>
+                                <li class="mb-2"><i class="fas fa-file-image text-info me-2"></i>Up to 16MB file size</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Architecture -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-5">Technical Architecture</h2>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h5 class="mb-0"><i class="fas fa-brain me-2"></i>Deep Learning Model</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-primary">CNN Architecture</h6>
+                            <ul class="small mb-3">
+                                <li>4 Convolutional blocks</li>
+                                <li>Progressive filter increase (32→256)</li>
+                                <li>Batch normalization layers</li>
+                                <li>Dropout regularization</li>
+                                <li>Dense classification head</li>
+                            </ul>
+                            
+                            <h6 class="text-primary">Training Features</h6>
+                            <ul class="small mb-0">
+                                <li>Data augmentation</li>
+                                <li>Early stopping</li>
+                                <li>Learning rate scheduling</li>
+                                <li>Model checkpointing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white text-center">
+                            <h5 class="mb-0"><i class="fas fa-server me-2"></i>Backend System</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-success">Flask Web Framework</h6>
+                            <ul class="small mb-3">
+                                <li>RESTful API endpoints</li>
+                                <li>File upload handling</li>
+                                <li>Image preprocessing</li>
+                                <li>Result management</li>
+                                <li>Error handling</li>
+                            </ul>
+                            
+                            <h6 class="text-success">Core Libraries</h6>
+                            <ul class="small mb-0">
+                                <li>TensorFlow/Keras</li>
+                                <li>NumPy, PIL</li>
+                                <li>OpenCV</li>
+                                <li>Werkzeug</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-info">
+                        <div class="card-header bg-info text-white text-center">
+                            <h5 class="mb-0"><i class="fas fa-desktop me-2"></i>Frontend Interface</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-info">Modern Web UI</h6>
+                            <ul class="small mb-3">
+                                <li>Responsive Bootstrap design</li>
+                                <li>Drag & drop file upload</li>
+                                <li>Real-time progress tracking</li>
+                                <li>Interactive result display</li>
+                                <li>Mobile-friendly interface</li>
+                            </ul>
+                            
+                            <h6 class="text-info">Technologies</h6>
+                            <ul class="small mb-0">
+                                <li>HTML5, CSS3, JavaScript</li>
+                                <li>Bootstrap 5</li>
+                                <li>Font Awesome icons</li>
+                                <li>Jinja2 templating</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Metrics -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h3 class="text-center mb-4">Performance Metrics</h3>
+                    
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-success">85-95%</div>
+                                <div class="metric-label">Training Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-info">80-90%</div>
+                                <div class="metric-label">Validation Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-warning">< 1 sec</div>
+                                <div class="metric-label">Prediction Time</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card">
+                                <div class="metric-value text-primary">224x224</div>
+                                <div class="metric-label">Input Resolution</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Educational Purpose -->
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card border-warning">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        Educational Purpose & Limitations
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-warning">Intended Use</h5>
+                            <ul class="mb-4">
+                                <li>Educational demonstrations</li>
+                                <li>Machine learning research</li>
+                                <li>Computer vision learning</li>
+                                <li>AI model prototyping</li>
+                                <li>Academic projects</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="text-danger">Important Limitations</h5>
+                            <ul class="mb-4">
+                                <li><strong>Not for clinical diagnosis</strong></li>
+                                <li>Requires medical professional validation</li>
+                                <li>Limited training data scope</li>
+                                <li>Potential for false positives/negatives</li>
+                                <li>No regulatory approval</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-danger mb-0" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Medical Disclaimer:</strong> This tool is for educational purposes only. 
+                        Results should never be used for actual medical diagnosis or treatment decisions. 
+                        Always consult qualified healthcare professionals for medical advice.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Information -->
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-code me-2"></i>Development Details</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <tr>
+                            <td><strong>Framework:</strong></td>
+                            <td>Flask + TensorFlow</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Model Type:</strong></td>
+                            <td>Convolutional Neural Network</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Input Size:</strong></td>
+                            <td>224x224x3 RGB</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parameters:</strong></td>
+                            <td>~2M trainable parameters</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Training Time:</strong></td>
+                            <td>30-50 epochs (~2-4 hours)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dataset:</strong></td>
+                            <td>Medical image collections</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-tools me-2"></i>System Requirements</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="text-primary">Minimum Requirements</h6>
+                    <ul class="small mb-3">
+                        <li>Python 3.7+</li>
+                        <li>4GB RAM</li>
+                        <li>2GB storage space</li>
+                        <li>Modern web browser</li>
+                    </ul>
+                    
+                    <h6 class="text-success">Recommended</h6>
+                    <ul class="small mb-3">
+                        <li>Python 3.9+</li>
+                        <li>8GB+ RAM</li>
+                        <li>GPU support (CUDA)</li>
+                        <li>SSD storage</li>
+                    </ul>
+                    
+                    <h6 class="text-info">Supported Platforms</h6>
+                    <ul class="small mb-0">
+                        <li>Windows 10/11</li>
+                        <li>macOS 10.15+</li>
+                        <li>Linux (Ubuntu 18.04+)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Future Enhancements -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">
+                        <i class="fas fa-rocket me-2"></i>
+                        Future Enhancements
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="text-primary">Model Improvements</h6>
+                            <ul class="small">
+                                <li>Transfer learning with pre-trained models</li>
+                                <li>Ensemble methods</li>
+                                <li>Advanced architectures (ResNet, DenseNet)</li>
+                                <li>Multi-class disease detection</li>
+                                <li>Segmentation capabilities</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-success">Feature Additions</h6>
+                            <ul class="small">
+                                <li>DICOM file support</li>
+                                <li>Batch processing</li>
+                                <li>Model interpretability (Grad-CAM)</li>
+                                <li>User authentication</li>
+                                <li>Result comparison tools</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-info">Technical Upgrades</h6>
+                            <ul class="small">
+                                <li>Database integration</li>
+                                <li>Cloud deployment</li>
+                                <li>API rate limiting</li>
+                                <li>Advanced caching</li>
+                                <li>Mobile app development</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact & Resources -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-book me-2"></i>Learning Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                Deep Learning for Medical Imaging
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                TensorFlow Medical AI Tutorials
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#" class="text-decoration-none">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                Medical Image Analysis Papers
+                            </a>
+                        </li>
+                        <li class="mb-0">
+                            <a href="#" class="text-decoration-none">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                Computer Vision in Healthcare
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-question-circle me-2"></i>Support & Feedback</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">
+                        This is an educational project designed to demonstrate 
+                        medical AI capabilities and machine learning concepts.
+                    </p>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('upload_page') }}" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>
+                            Try the Classifier
+                        </a>
+                        <a href="{{ url_for('results_page') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            View Results
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add animation to metric cards
+    const metricCards = document.querySelectorAll('.metric-card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'scale(1)';
+                }, index * 100);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    metricCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.8)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}
